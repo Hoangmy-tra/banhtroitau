@@ -1,0 +1,14 @@
+{
+  "name": "banh-troi-tau",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website cửa hàng Bánh Trôi Tàu",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "express": "^5.1.0"
+  }
+}

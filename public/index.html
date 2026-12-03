@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bánh Trôi Tàu Nhà Làm</title>
+  <meta name="description" content="Bánh trôi tàu nhà làm, làm tươi mỗi ngày.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <button class="brand" id="goShop"><span>🍡</span><strong id="brandName">Bánh Trôi Tàu</strong></button>
+      <nav>
+        <button class="nav-btn" id="shopNav">Cửa hàng</button>
+        <button class="nav-btn" id="mineNav">Đơn của tôi</button>
+      </nav>
+      <button class="cart-btn" id="cartBtn">Giỏ hàng <b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="shopPage">
+      <div id="announcement" class="announcement hidden"></div>
+      <div id="storeBanner" class="hidden"></div>
+      <section class="hero">
+        <div class="hero-badge">🍡 Làm tươi trong ngày</div>
+        <h1 id="shopName">Bánh Trôi Tàu Nhà Làm</h1>
+        <p>Vỏ bánh dẻo mịn, nhân đậu xanh và mè đen thơm bùi, nước đường gừng ấm áp. Làm tươi mỗi ngày, đặt trước giao trong ngày.</p>
+        <button class="primary" id="goMenu">Xem thực đơn</button>
+      </section>
+
+      <section class="features">
+        <article><b>🍚 Làm tươi trong ngày</b><p>Bánh làm theo đơn, không để tồn.</p></article>
+        <article><b>🌾 Nguyên liệu chọn lọc</b><p>Nếp, đậu xanh, mè đen, gừng tươi.</p></article>
+        <article><b>🛵 Giao nhanh</b><p>Giao nội thành, bánh vẫn ấm.</p></article>
+        <article><b>📦 Đóng gói cẩn thận</b><p>Hộp kín, nước đường gừng riêng.</p></article>
+      </section>
+
+      <section id="menu"><div class="section-heading"><div><span class="eyebrow">THỰC ĐƠN</span><h2>Chọn món yêu thích</h2></div></div><div id="productGrid" class="product-grid"><p class="loading">Đang tải thực đơn…</p></div></section>
+
+      <section class="story"><div><span class="eyebrow">CÂU CHUYỆN</span><h2>Chúng tôi làm bánh thế nào</h2><p id="storyText"></p></div><div id="storyMedia" class="story-mark">🍡<span>Bánh ấm<br>và thơm bùi</span></div></section>
+
+      <section><span class="eyebrow">HỎI & ĐÁP</span><h2>Câu hỏi thường gặp</h2>
+        <details open><summary>Đặt trước bao lâu thì nhận được bánh?</summary><p>Bánh làm theo đơn. Bạn ghi giờ muốn nhận ở bước đặt hàng.</p></details>
+        <details><summary>Thanh toán như thế nào?</summary><p>Bạn có thể thanh toán khi nhận hàng hoặc chuyển khoản theo thông tin cửa hàng.</p></details>
+        <details><summary>Bảo quản và thưởng thức thế nào ngon nhất?</summary><p>Nên dùng ngay trong ngày. Hâm nóng nước đường gừng rồi thả bánh vào trước khi ăn.</p></details>
+      </section>
+
+      <footer><strong id="footerName"></strong><span>Điện thoại/Zalo: <b id="footerPhone"></b></span><span>Địa chỉ: <b id="footerAddress"></b></span><span>Giờ phục vụ: <b id="footerHours"></b></span></footer>
+    </section>
+
+    <section id="minePage" class="hidden"><div class="page-head"><div><span class="eyebrow">THEO DÕI ĐƠN</span><h2>Đơn của tôi</h2></div></div><form id="searchOrder" class="search-order"><input id="searchPhone" placeholder="Nhập số điện thoại đã đặt hàng" required><button class="primary">Tìm đơn</button></form><div id="mineList"></div></section>
+
+    <section id="adminPage" class="hidden"><div class="page-head"><div><span class="eyebrow">QUẢN TRỊ</span><h2>Bảng điều khiển người bán</h2></div><button class="secondary hidden" id="logoutBtn">Đăng xuất</button></div>
+      <div id="loginPanel" class="panel"><h3>Đăng nhập quản trị</h3><form id="loginForm"><label>Mật khẩu</label><input type="password" id="adminPassword" placeholder="Mật khẩu quản trị" required><button class="primary">Đăng nhập</button><p class="error" id="loginError"></p></form></div>
+      <div id="adminContent" class="hidden">
+        <div id="stats" class="stats"></div>
+        <h3>Đơn hàng</h3><div id="orderFilters" class="filters"></div><div id="orderList"></div>
+        <h3>Sản phẩm</h3><div class="admin-grid"><form id="productForm" class="panel"><h4 id="productFormTitle">Thêm sản phẩm</h4><input type="hidden" id="productId"><label>Tên món</label><input id="productName" required><label>Mô tả</label><textarea id="productDescription" rows="2"></textarea><div class="two"><div><label>Giá (đ)</label><input id="productPrice" type="number" min="1000" required></div><div><label>Biểu tượng</label><input id="productEmoji" value="🍡"></div></div><label>Ảnh (tuỳ chọn)</label><input id="productImage" type="file" accept="image/*"><button class="primary" id="productSave">Lưu sản phẩm</button><button type="button" class="text-btn hidden" id="productCancel">Huỷ chỉnh sửa</button><p class="error" id="productError"></p></form><div id="adminProducts"></div></div>
+        <h3>Cài đặt cửa hàng</h3><form id="settingsForm" class="panel"><div class="two"><div><label>Tên cửa hàng</label><input id="settingName"></div><div><label>Điện thoại/Zalo</label><input id="settingPhone"></div></div><div class="two"><div><label>Địa chỉ</label><input id="settingAddress"></div><div><label>Giờ phục vụ</label><input id="settingHours"></div></div><label>Thông tin chuyển khoản</label><textarea id="settingBank" rows="2"></textarea><label>Mã QR chuyển khoản (JPG, PNG hoặc WebP)</label><input id="settingBankQr" type="file" accept="image/jpeg,image/png,image/webp"><label>Thông báo đầu trang</label><input id="settingAnnouncement"><label>Banner đầu trang (JPG, PNG, WebP; khuyến nghị 16:9; tối đa 4MB)</label><input id="settingBanner" type="file" accept="image/jpeg,image/png,image/webp"><label>Câu chuyện</label><textarea id="settingStory" rows="3"></textarea><label>Ảnh câu chuyện (JPG, PNG, WebP; 16:9; tối đa 4MB)</label><input id="settingStoryImage" type="file" accept="image/jpeg,image/png,image/webp"><label>Video câu chuyện (YouTube, Vimeo hoặc link MP4/WebM; khuyến nghị 16:9)</label><input id="settingStoryVideo" placeholder="https://youtu.be/... hoặc https://.../video.mp4"><label>Chính sách giao hàng</label><textarea id="settingShippingPolicy" rows="3"></textarea><label>Google Sheet Webhook (Google Apps Script URL)</label><input id="settingSheetWebhook" placeholder="https://script.google.com/macros/s/.../exec"><div class="two"><div><label>Mức freeship tự động (đ)</label><input id="settingFree" type="number" min="0"></div><div><label>Phí giao hàng tham khảo (không cộng vào tổng)</label><input id="settingShipping" type="number" min="0"></div></div><button class="primary">Lưu cài đặt</button><p class="success" id="settingSaved"></p></form>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="cartOverlay"><aside class="cart-panel"><div class="cart-head"><h2>Giỏ hàng</h2><button class="icon-btn" id="closeCart">×</button></div><div id="cartContent"></div></aside></div>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

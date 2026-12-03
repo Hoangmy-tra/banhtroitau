@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bánh Trôi Tàu Nhà Làm</title>
+<style>
+:root{--bg:#fffaf3;--card:#fff;--ink:#3a2a1e;--mut:#7a6656;--pri:#c8531f;--pri2:#a3410f;--line:#ecdcc8;--ok:#2e7d4f;--bad:#d33;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1611;--card:#2a2019;--ink:#f3e6d6;--mut:#b9a48f;--pri:#f08a4b;--pri2:#ffa56d;--line:#43342a;--ok:#6fcf97;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1611;--card:#2a2019;--ink:#f3e6d6;--mut:#b9a48f;--pri:#f08a4b;--pri2:#ffa56d;--line:#43342a;--ok:#6fcf97;--bad:#ff7b7b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.w{max-width:980px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;flex-wrap:wrap;padding:6px 16px}
+.logo{font-weight:700}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600}
+.btn:hover{background:var(--pri2)}
+.btn.g{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.s{padding:5px 12px;font-size:13px}
+.btn.d{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+.tabs{display:flex;gap:6px}
+.tabs button{background:none;border:0;color:var(--mut);padding:8px 10px;border-radius:8px;font-weight:600}
+.tabs button.on{background:var(--card);color:var(--pri);border:1px solid var(--line)}
+h2{margin:24px 0 12px;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.em{font-size:42px;text-align:center;background:var(--bg);border-radius:10px;padding:8px}
+.card h3{margin:2px 0 0;font-size:16px}
+.card p{margin:0;color:var(--mut);font-size:13.5px;flex:1}
+.price{font-weight:700;color:var(--pri)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.msg{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mut);text-align:center;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10;justify-content:flex-end}
+.ov.on{display:flex}
+.panel{background:var(--bg);width:min(440px,100%);height:100%;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sum{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
+.sum.t{font-weight:700;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+label{display:block;font-size:13px;margin:9px 0 3px;color:var(--mut)}
+input,textarea,select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.err{color:var(--bad);font-size:13px;min-height:16px;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:22px;color:var(--pri)}
+.stat span{font-size:12.5px;color:var(--mut)}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px}
+.badge{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
+.badge.new{color:var(--bad);border-color:var(--bad)}
+.badge.done{color:var(--ok);border-color:var(--ok)}
+.sm{font-size:13px;color:var(--mut)}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ok{background:var(--card);border:1px solid var(--ok);border-radius:12px;padding:14px;font-size:14px}
+.hide{display:none}
+.strip{display:flex;gap:4px;overflow-x:auto}.strip img{width:38px;height:38px;object-fit:cover;border-radius:6px;cursor:pointer;flex:none}
+.bn{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:14px;display:block}
+.tw{position:relative;display:inline-block}.tw button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:11px;line-height:1;padding:0}
+.em img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
+.th{display:inline-block;width:40px;height:40px;text-align:center;line-height:40px;font-size:24px;vertical-align:middle;flex:none}.th img{width:40px;height:40px;object-fit:cover;border-radius:8px;display:block}
+.hero{text-align:center;padding:34px 0 10px}.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0}.hero p{color:var(--mut);max-width:560px;margin:0 auto 16px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.feat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}summary{cursor:pointer;font-weight:600}
+footer{margin:36px 0 24px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;display:grid;gap:4px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="logo" id="logo">🍡 Bánh Trôi Tàu</div>
+<div class="tabs"><button id="tShop" class="on">Cửa hàng</button><button id="tMine">Đơn của tôi</button><button id="tAdmin" class="hide">Quản lý</button></div>
+<button class="btn" id="cartBtn">Giỏ (<span id="cnt">0</span>)</button>
+</div></header>
+<main class="w">
+<section id="shop">
+<div id="ann" class="msg hide" style="margin-top:14px"></div>
+<div class="hero"><img id="bn" class="bn hide" alt=""><div style="font-size:54px">🍡</div><h1 id="sName">Bánh Trôi Tàu Nhà Làm</h1><p>Vỏ bánh dẻo mịn, nhân đậu xanh và mè đen thơm bùi, nước đường gừng ấm áp. Làm tươi mỗi ngày, đặt trước giao trong ngày.</p><button class="btn" id="goMenu">Đặt bánh ngay</button></div>
+<div class="feat"><div><b>Làm tươi trong ngày</b><br>Bánh làm theo đơn, không để tồn.</div><div><b>Nguyên liệu chọn lọc</b><br>Nếp, đậu xanh, mè đen, gừng tươi.</div><div><b>Giao nhanh</b><br>Giao nội thành, bánh còn nóng ấm.</div><div><b>Đóng gói cẩn thận</b><br>Hộp kín, nước đường gừng riêng.</div></div>
+<h2 id="menu">Thực đơn</h2><div id="grid" class="grid"></div><p class="sm" id="foot"></p>
+<h2>Câu chuyện của chúng tôi</h2><p id="story" style="margin:0"></p>
+<h2>Câu hỏi thường gặp</h2>
+<details><summary>Đặt trước bao lâu thì nhận được bánh?</summary><p>Bánh làm theo đơn. Bạn ghi giờ muốn nhận ở bước đặt hàng, shop sẽ xác nhận lại qua điện thoại.</p></details>
+<details><summary>Thanh toán như thế nào?</summary><p>Bạn có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản theo thông tin shop gửi sau khi đặt.</p></details>
+<details><summary>Bảo quản và thưởng thức thế nào ngon nhất?</summary><p>Nên dùng ngay trong ngày. Hâm nóng nước đường gừng rồi thả bánh vào trước khi ăn.</p></details>
+<details><summary>Shop giao ở những khu vực nào?</summary><p>Shop giao nội thành. Với khu vực xa, vui lòng gọi hoặc nhắn tin để được báo phí.</p></details>
+<footer><b id="fName"></b><span>Điện thoại/Zalo: <span id="fPhone"></span></span><span>Địa chỉ: <span id="fAddr"></span></span><span>Giờ phục vụ: <span id="fHours"></span></span></footer>
+</section>
+<section id="mine" class="hide"><h2>Đơn của tôi</h2><div id="mineList"></div></section>
+<section id="admin" class="hide">
+<h2>Bảng điều khiển người bán</h2>
+<div class="stats" id="stats"></div>
+<h2>Đơn hàng</h2>
+<div class="fl" id="flt"></div>
+<div id="orders"></div>
+<h2>Sản phẩm</h2>
+<div id="pform" class="card" style="margin-bottom:12px"></div>
+<div id="plist"></div>
+<h2>Cài đặt cửa hàng</h2><div id="sform" class="card"></div>
+</section>
+</main>
+<div class="ov" id="ov"><div class="panel"><div class="row"><h2 style="margin:0">Giỏ hàng</h2><button class="btn g s" id="close">Đóng</button></div><div id="cartBody"></div></div></div>
+
+<script>
+var FREESHIP=150000,SHIP=15000;
+var STATUS={new:"Mới",confirmed:"Đã xác nhận",shipping:"Đang giao",done:"Hoàn thành",cancelled:"Đã huỷ"};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function vnd(n){return(Number(n)||0).toLocaleString("vi-VN")+"đ"}
+var pImgs=[],pKey=null,S={name:"Bánh Trôi Tàu Nhà Làm",phone:"",address:"",bank:"",ann:"",hours:"8:00–20:00",ship:15000,free:150000,story:"Bánh trôi tàu là món ăn ấm áp, gắn với những buổi tối se lạnh và bữa quây quần của gia đình. Chúng tôi làm từng mẻ bánh tươi mỗi ngày để bạn có được hương vị quen thuộc ngay tại nhà."},mine=[],db=null,user=null,uid=null,products=[],orders=[],cart={},step="cart",filter="all",editing=null,isSeller=false,dbMsg="Đang tải thực đơn…";
+try{cart=JSON.parse(localStorage.getItem("btt_cart")||"{}")||{}}catch(e){}
+function save(){try{localStorage.setItem("btt_cart",JSON.stringify(cart))}catch(e){}}
+function pid0(p){return p&&((p.imgs&&p.imgs[0])||p.img)||""}
+function pimg(p){var i=pid0(p);return i?'<img src="/_blob/'+esc(i)+'" alt="'+esc(p.name||"")+'" loading="lazy">':esc((p&&p.emoji)||"🍡")}
+function strip(p){var a=p.imgs||[];return a.length>1?'<div class="strip">'+a.map(function(i){return '<img data-big="/_blob/'+esc(i)+'" src="/_blob/'+esc(i)+'" alt="">'}).join("")+'</div>':""}
+function thumbs(){return pImgs.map(function(i,k){return '<span class="tw"><span class="th"><img src="/_blob/'+esc(i)+'" alt=""></span><button type="button" data-rm="'+k+'">×</button></span>'}).join("")||'<span class="sm">Chưa có ảnh (đang dùng emoji)</span>'}
+function prod(id){return products.filter(function(p){return p.id===id})[0]}
+
+/* ---------- Kết nối backend ---------- */
+(async function(){
+  try{user=await claude.use("user")}catch(e){}
+  try{db=await claude.use("db")}catch(e){}
+  try{uid=user?await user.id():null}catch(e){}
+  if(!db){dbMsg="Cần đăng nhập claude.ai để xem thực đơn và đặt hàng.";renderShop();return}
+  var t=setTimeout(function(){if(!products.length)renderShop()},10000);
+  db.collection("products").onSnapshot(function(s){clearTimeout(t);products=s.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x}).sort(function(a,b){return(a.order||0)-(b.order||0)});dbMsg="Cửa hàng chưa có sản phẩm.";renderShop();renderCart();if(isSeller)renderAdmin()},function(){dbMsg="Không tải được thực đơn.";renderShop()});
+  db.doc("settings/shop").onSnapshot(function(d){S=Object.assign({},S,d.data()||{});applyS()},function(){});
+  if(uid)db.collection("orders").doc(uid).onSnapshot(function(d){var m=d.exists?d.data():{};mine=Object.keys(m).map(function(k){return m[k]}).filter(function(o){return o&&o.code}).sort(function(a,b){return(b.createdAt||0)-(a.createdAt||0)});renderMine()},function(){});
+  try{isSeller=!!(user&&await user.canEdit())}catch(e){}
+  if(isSeller){$("tAdmin").classList.remove("hide");
+    db.collection("orders").onSnapshot(function(s){orders=[];s.docs.forEach(function(d){var m=d.data()||{};Object.keys(m).forEach(function(k){var o=m[k];if(o&&typeof o==="object"&&o.code){var x=Object.assign({},o);x.id=o.code;x.docId=d.id;orders.push(x)}})});orders.sort(function(a,b){return(b.createdAt||0)-(a.createdAt||0)});renderAdmin()},function(){})}
+})();
+
+/* ---------- Người mua ---------- */
+function renderShop(){
+  var av=products.filter(function(p){return p.available!==false});
+  $("grid").innerHTML=av.length?av.map(function(p){return '<div class="card"><div class="em">'+pimg(p)+'</div>'+strip(p)+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="row"><span class="price">'+vnd(p.price)+'</span><button class="btn s" data-add="'+esc(p.id)+'">Thêm</button></div></div>'}).join(""):'<div class="msg" style="grid-column:1/-1">'+esc(dbMsg)+'</div>';
+  $("foot").textContent="Miễn phí giao từ "+vnd(FREESHIP)+" · Giao nội thành mỗi ngày";
+}
+$("grid").onclick=function(e){var bg=e.target.getAttribute("data-big");if(bg){e.target.closest(".card").querySelector(".em img").src=bg;return}var id=e.target.getAttribute("data-add");if(id){cart[id]=(cart[id]||0)+1;save();step="cart";renderCart();$("ov").classList.add("on")}};
+function totals(){var sub=0,c=0;for(var id in cart){var p=prod(id);if(!p){continue}sub+=p.price*cart[id];c+=cart[id]}var ship=sub===0?0:(sub>=FREESHIP?0:SHIP);return{sub:sub,c:c,ship:ship,total:sub+ship}}
+function renderCart(){
+  var t=totals();$("cnt").textContent=t.c;if(step==="done")return;var b=$("cartBody");
+  if(!t.c){b.innerHTML='<p class="msg">Giỏ hàng đang trống 🍡</p>';return}
+  var keep={};["fn","fp","fa","ft","fo","fm"].forEach(function(i){if($(i))keep[i]=$(i).value});
+  var h=Object.keys(cart).filter(prod).map(function(id){var p=prod(id);return '<div class="item"><div>'+esc(p.name)+'<br><span class="sm">'+vnd(p.price)+'</span></div><div class="qty"><button data-q="'+esc(id)+'" data-d="-1">−</button><b>'+cart[id]+'</b><button data-q="'+esc(id)+'" data-d="1">+</button></div></div>'}).join("");
+  h+='<div class="sum"><span>Tạm tính</span><span>'+vnd(t.sub)+'</span></div><div class="sum"><span>Phí giao</span><span>'+(t.ship?vnd(t.ship):"Miễn phí")+'</span></div><div class="sum t"><span>Tổng</span><span>'+vnd(t.total)+'</span></div>';
+  h+='<label>Họ tên</label><input id="fn" autocomplete="name"><label>Số điện thoại</label><input id="fp" type="tel" autocomplete="tel"><label>Địa chỉ nhận hàng</label><textarea id="fa" rows="2"></textarea><label>Thời gian nhận (tuỳ chọn)</label><input id="ft" placeholder="VD: 18h hôm nay"><label>Thanh toán</label><select id="fm"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản</option></select><label>Ghi chú</label><input id="fo"><div class="err" id="er"></div><button class="btn" style="width:100%" id="go">Đặt hàng</button>';
+  b.innerHTML=h;for(var k in keep)$(k).value=keep[k];
+}
+$("cartBody").onclick=function(e){
+  var q=e.target.getAttribute("data-q");
+  if(q){cart[q]=(cart[q]||0)+Number(e.target.getAttribute("data-d"));if(cart[q]<=0)delete cart[q];save();renderCart()}
+  if(e.target.id==="go")placeOrder(e.target);
+  if(e.target.id==="again"){step="cart";renderCart();$("ov").classList.remove("on")}
+};
+async function placeOrder(btn){
+  var n=$("fn").value.trim(),p=$("fp").value.trim(),a=$("fa").value.trim(),er=$("er");
+  if(!n||!/^(0|\+84)\d{9,10}$/.test(p.replace(/[\s.]/g,""))||!a){er.textContent="Vui lòng nhập đúng họ tên, số điện thoại và địa chỉ.";return}
+  if(!db){er.textContent="Chưa kết nối được hệ thống đặt hàng.";return}
+  var t=totals(),items=Object.keys(cart).filter(prod).map(function(id){var x=prod(id);return{id:id,name:x.name,price:x.price,qty:cart[id]}});
+  var code="BT"+Date.now().toString().slice(-7);
+  var o={code:code,name:n,phone:p,address:a,time:$("ft").value.trim(),note:$("fo").value.trim(),payment:$("fm").value,items:items,subtotal:t.sub,ship:t.ship,total:t.total,status:"new",createdAt:Date.now()};
+  btn.disabled=true;er.textContent="";
+  o.uid=uid;
+  try{if(!uid)throw 0;var ref=db.collection("orders").doc(uid),sn=await ref.get(),f={};f[code]=o;if(sn.exists)await ref.update(f);else await ref.set(f)}
+  catch(e){btn.disabled=false;er.textContent="Không gửi được đơn (tài khoản cần quyền đặt hàng). Hãy thử lại hoặc liên hệ shop.";return}
+  cart={};save();step="done";$("cnt").textContent=0;
+  $("cartBody").innerHTML='<div class="ok"><b>Đặt hàng thành công!</b><br>Mã đơn: <b>'+esc(code)+'</b><br>Tổng thanh toán: <b>'+vnd(t.total)+'</b><br>Shop sẽ liên hệ '+esc(p)+' để xác nhận sớm nhất.'+(S.bank&&o.payment==='Chuyển khoản'?'<br>Chuyển khoản: '+esc(S.bank)+' (nội dung: '+esc(code)+')':'')+'</div><p><button class="btn" id="again" style="width:100%">Tiếp tục mua</button></p>';
+}
+$("cartBtn").onclick=function(){step=totals().c||step!=="done"?step:"cart";renderCart();$("ov").classList.add("on")};
+$("close").onclick=function(){$("ov").classList.remove("on");if(step==="done")step="cart"};
+$("ov").onclick=function(e){if(e.target===$("ov"))$("close").onclick()};
+$("tShop").onclick=function(){tab("shop")};$("tMine").onclick=function(){tab("mine")};$("tAdmin").onclick=function(){tab("admin")};
+$("goMenu").onclick=function(){$("menu").scrollIntoView({behavior:"smooth"})};
+function tab(t){["shop","mine","admin"].forEach(function(k){$(k).classList.toggle("hide",t!==k);$("t"+k[0].toUpperCase()+k.slice(1)).classList.toggle("on",t===k)})}
+
+/* ---------- Người bán ---------- */
+function renderAdmin(){
+  var today=new Date().setHours(0,0,0,0),nNew=0,td=0,rev=0;
+  orders.forEach(function(o){if(o.status==="new")nNew++;if(o.status!=="cancelled"&&o.createdAt>=today)td++;if(o.status==="done")rev+=o.total||0});
+  $("stats").innerHTML=[["Đơn mới",nNew],["Đơn hôm nay",td],["Tổng đơn",orders.length],["Doanh thu (đã hoàn thành)",vnd(rev)]].map(function(s){return '<div class="stat"><b>'+esc(s[1])+'</b><span>'+s[0]+'</span></div>'}).join("");
+  $("flt").innerHTML=[["all","Tất cả"]].concat(Object.keys(STATUS).map(function(k){return[k,STATUS[k]]})).map(function(f){return '<button class="btn s '+(filter===f[0]?"":"g")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("");
+  var list=orders.filter(function(o){return filter==="all"||o.status===filter});
+  $("orders").innerHTML=list.length?list.map(function(o){
+    var its=(o.items||[]).map(function(i){return esc(i.name)+" × "+esc(i.qty)}).join("<br>");
+    var sel='<select data-s="'+esc(o.id)+'">'+Object.keys(STATUS).map(function(k){return '<option value="'+k+'"'+(o.status===k?" selected":"")+'>'+STATUS[k]+'</option>'}).join("")+'</select>';
+    return '<div class="ord"><div class="row"><b>'+esc(o.code)+'</b><span class="badge '+(o.status==="new"?"new":o.status==="done"?"done":"")+'">'+esc(STATUS[o.status]||o.status)+'</span></div><div class="sm">'+new Date(o.createdAt).toLocaleString("vi-VN")+'</div><div style="margin:6px 0">'+esc(o.name)+' · <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a><br>'+esc(o.address)+(o.time?'<br>Nhận: '+esc(o.time):'')+(o.note?'<br>Ghi chú: '+esc(o.note):'')+'</div><div>'+its+'</div><div class="row" style="margin-top:8px"><b>'+vnd(o.total)+'</b><span class="sm">'+esc(o.payment)+'</span></div><div style="margin-top:8px">'+sel+'</div></div>'}).join(""):'<div class="msg">Chưa có đơn hàng.</div>';
+  renderPForm();renderSForm();
+  $("plist").innerHTML=products.length?products.map(function(p){return '<div class="item"><div><span class="th">'+pimg(p)+'</span> <b>'+esc(p.name)+'</b> · '+vnd(p.price)+(p.available===false?' <span class="badge">Tạm ẩn</span>':'')+'</div><div class="fl"><button class="btn g s" data-e="'+esc(p.id)+'">Sửa</button><button class="btn g s" data-t="'+esc(p.id)+'">'+(p.available===false?"Hiện":"Ẩn")+'</button><button class="btn d s" data-x="'+esc(p.id)+'">Xoá</button></div></div>'}).join(""):'<div class="msg">Chưa có sản phẩm. Thêm sản phẩm đầu tiên ở trên.</div>';
+}
+function renderPForm(force){
+  if(!force&&$("pn")&&document.activeElement&&$("pform").contains(document.activeElement))return;
+  var p=editing?prod(editing)||{}:{};
+  if(pKey!==(editing||"new")){pKey=editing||"new";pImgs=(p.imgs||(p.img?[p.img]:[])).slice()}
+  $("pform").innerHTML='<b>'+(editing?"Sửa sản phẩm":"Thêm sản phẩm")+'</b><label>Tên</label><input id="pn" value="'+esc(p.name||"")+'"><label>Ảnh sản phẩm (tối đa 6, ảnh đầu là ảnh chính)</label><div class="fl" id="pth" style="align-items:center">'+thumbs()+'</div><input id="pf" type="file" accept="image/*" multiple><label>Mô tả</label><input id="pd" value="'+esc(p.desc||"")+'"><label>Giá (đồng)</label><input id="pp" type="number" min="0" step="1000" value="'+esc(p.price||"")+'"><div class="err" id="pr"></div><div class="fl"><button class="btn s" id="psave">Lưu</button>'+(editing?'<button class="btn g s" id="pcancel">Huỷ</button>':'')+'</div>';
+}
+$("flt").onclick=function(e){var f=e.target.getAttribute("data-f");if(f){filter=f;renderAdmin()}};
+$("orders").onchange=function(e){var id=e.target.getAttribute("data-s");var o=orders.filter(function(x){return x.id===id})[0];if(o){var f={},c=Object.assign({},o);delete c.id;delete c.docId;c.status=e.target.value;f[o.id]=c;db.collection("orders").doc(o.docId).update(f).catch(function(){alert("Không cập nhật được trạng thái.")})}};
+$("pform").onclick=async function(e){
+  var rm=e.target.getAttribute("data-rm");if(rm!==null){pImgs.splice(Number(rm),1);$("pth").innerHTML=thumbs();return}
+  if(e.target.id==="pcancel"){editing=null;pKey=null;renderPForm(true);return}
+  if(e.target.id!=="psave")return;
+  var n=$("pn").value.trim(),pr=Number($("pp").value);
+  if(!n||!(pr>0)){$("pr").textContent="Nhập tên và giá hợp lệ.";return}
+  var old=editing?prod(editing)||{}:{},id=editing||"p"+Date.now().toString(36);
+  var d={name:n,emoji:old.emoji||"🍡",img:pImgs[0]||"",imgs:pImgs,desc:$("pd").value.trim(),price:pr,available:old.available!==false,order:old.order||Date.now()};
+  try{await db.collection("products").doc(id).set(d);editing=null;pKey=null;renderPForm(true)}catch(x){$("pr").textContent="Không lưu được."}
+};
+async function shrink(f,m){m=m||900;
+  try{var b=await createImageBitmap(f),k=Math.min(1,m/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(function(r){c.toBlob(function(x){r(x||f)},"image/jpeg",.85)})}catch(e){return f}
+}
+async function upImg(f,m){var a=await claude.use("assets");if(!a)throw new Error("noassets");var r=await a.upload(await shrink(f,m));return r.id}
+$("pform").onchange=async function(e){
+  if(e.target.id!=="pf"||!e.target.files.length)return;
+  var er=$("pr"),fs=Array.prototype.slice.call(e.target.files);
+  for(var k=0;k<fs.length;k++){
+    if(pImgs.length>=6){er.textContent="Tối đa 6 ảnh cho mỗi sản phẩm.";break}
+    if(fs[k].type.indexOf("image/")!==0)continue;
+    er.textContent="Đang tải ảnh "+(k+1)+"/"+fs.length+"…";
+    try{pImgs.push(await upImg(fs[k]));$("pth").innerHTML=thumbs();er.textContent=""}catch(x){er.textContent="Tải ảnh thất bại (cần quyền Editor), hãy thử lại.";break}
+  }
+  e.target.value="";
+};
+$("plist").onclick=function(e){
+  var g=function(k){return e.target.getAttribute(k)};
+  if(g("data-e")){editing=g("data-e");renderPForm(true);$("pform").scrollIntoView()}
+  if(g("data-t")){var p=prod(g("data-t"));db.collection("products").doc(p.id).update({available:p.available===false})}
+  if(g("data-x")&&confirm("Xoá sản phẩm này?"))db.collection("products").doc(g("data-x")).delete()
+};
+function applyS(){
+  var bn=/^[0-9a-f]{32}$/.test(S.banner||"")?S.banner:"";$("bn").classList.toggle("hide",!bn);if(bn)$("bn").src="/_blob/"+bn;
+  $("sName").textContent=S.name;$("fName").textContent=S.name;$("logo").textContent="🍡 "+S.name;document.title=S.name;
+  $("ann").textContent=S.ann;$("ann").classList.toggle("hide",!S.ann);$("story").textContent=S.story;
+  $("fPhone").textContent=S.phone||"(chưa cập nhật)";$("fAddr").textContent=S.address||"(chưa cập nhật)";$("fHours").textContent=S.hours;
+  FREESHIP=Number(S.free)||0;SHIP=Number(S.ship)||0;renderShop();renderCart();if(isSeller)renderSForm();
+}
+function renderMine(){
+  $("mineList").innerHTML=mine.length?mine.map(function(o){return '<div class="ord"><div class="row"><b>'+esc(o.code)+'</b><span class="badge '+(o.status==="done"?"done":o.status==="new"?"new":"")+'">'+esc(STATUS[o.status]||o.status)+'</span></div><div class="sm">'+new Date(o.createdAt).toLocaleString("vi-VN")+'</div><div>'+(o.items||[]).map(function(i){return esc(i.name)+" × "+esc(i.qty)}).join("<br>")+'</div><b>'+vnd(o.total)+'</b></div>'}).join(""):'<div class="msg">Bạn chưa có đơn hàng nào.</div>';
+}
+function renderSForm(force){
+  if(!force&&$("sn")&&$("sform").contains(document.activeElement))return;
+  var f=function(id,l,v,t){return '<label>'+l+'</label><input id="'+id+'" '+(t?'type="'+t+'" ':'')+'value="'+esc(v)+'">'};
+  $("sform").innerHTML='<label>Ảnh banner đầu trang</label><div class="fl" style="align-items:center">'+(S.banner?'<span class="th"><img src="/_blob/'+esc(S.banner)+'" alt=""></span>':'')+'<input id="sbf" type="file" accept="image/*" style="flex:1;min-width:0">'+(S.banner?'<button class="btn g s" id="sbrm" type="button">Gỡ banner</button>':'')+'</div>'+f("sn","Tên cửa hàng",S.name)+f("sp","Số điện thoại/Zalo",S.phone)+f("sa","Địa chỉ",S.address)+f("sh","Giờ phục vụ",S.hours)+f("sb","Thông tin chuyển khoản (ngân hàng, STK, chủ TK)",S.bank)+f("sann","Thông báo trên đầu trang (để trống để ẩn)",S.ann)+'<div class="two"><div>'+f("sship","Phí giao (đồng)",S.ship,"number")+'</div><div>'+f("sfree","Miễn phí giao từ (đồng)",S.free,"number")+'</div></div><label>Câu chuyện thương hiệu</label><textarea id="sst" rows="3">'+esc(S.story)+'</textarea><div class="err" id="ser"></div><button class="btn s" id="ssave">Lưu cài đặt</button>';
+}
+$("sform").onchange=async function(e){
+  if(e.target.id!=="sbf"||!e.target.files[0])return;
+  var er=$("ser");er.textContent="Đang tải banner…";
+  try{var id=await upImg(e.target.files[0],1400);await db.doc("settings/shop").set(Object.assign({},S,{banner:id}));S.banner=id;applyS();renderSForm(true)}catch(x){er.textContent="Tải banner thất bại (cần quyền Editor)."}
+};
+$("sform").onclick=async function(e){
+  if(e.target.id==="sbrm"){try{await db.doc("settings/shop").set(Object.assign({},S,{banner:""}));S.banner="";applyS();renderSForm(true)}catch(x){}return}
+  if(e.target.id!=="ssave")return;
+  var d={name:$("sn").value.trim()||S.name,phone:$("sp").value.trim(),address:$("sa").value.trim(),hours:$("sh").value.trim(),bank:$("sb").value.trim(),ann:$("sann").value.trim(),ship:Number($("sship").value)||0,free:Number($("sfree").value)||0,story:$("sst").value.trim(),banner:S.banner||""};
+  try{await db.doc("settings/shop").set(d);$("ser").style.color="var(--ok)";$("ser").textContent="Đã lưu."}catch(x){$("ser").textContent="Không lưu được."}
+};
+renderShop();renderCart();applyS();renderMine();
+</script>
+</body>
+</html>
