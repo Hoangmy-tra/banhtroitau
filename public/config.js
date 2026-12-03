@@ -1,3 +1,3 @@
 window.APP_CONFIG = {
-  apiBase: ''
+  apiBase: 'https://banh-troi-tau-api.onrender.com'
 };
