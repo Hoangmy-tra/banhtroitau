@@ -1,5 +1,7 @@
 # Bánh Trôi Tàu Nhà Làm
 
+Dự án quản lí cửa hàng Bánh Trôi Tàu Nhà Làm.
+
 ## Chạy thử
 
 ```powershell
